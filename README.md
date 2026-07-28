@@ -117,3 +117,50 @@ Tutorial 13のハンズオンでは、主に以下のファイルを編集・作
 ### APIテストツール
 
 本カリキュラムでは、VSCode拡張機能の **Thunder Client** を使用して動作確認を行います。
+
+
+### 動作確認
+■タスク一覧の取得
+・メソッド: GET
+・URL: http://localhost/api/tasks
+・期待: ステータスコード 200 OK
+
+■タスクを作成
+・メソッド: POST
+・URL: http://localhost/api/tasks
+・Headers:
+・Content-Type: application/json
+・Body（JSON）:
+{
+  "title": "新しいタスク",
+  "description": "これはテストタスクです"
+}
+・期待: ステータスコード 201 Created
+
+■タスク詳細を取得（GET）:
+
+・メソッド: GET
+・URL: http://localhost/api/tasks/1
+・期待: ステータスコード 200 OK
+
+
+■タスクを更新（PUT）:
+
+・メソッド: PUT
+・URL: http://localhost/api/tasks/1
+・Headers:
+・Content-Type: application/json
+・Body（JSON）:
+{
+  "title": "更新されたタスク",
+  "description": "説明も更新しました",
+  "status": "completed"
+}
+・期待: ステータスコード 200 OK
+
+
+■タスクを削除（DELETE）:
+
+・メソッド: DELETE
+・URL: http://localhost/api/tasks/1
+・期待: ステータスコード 204 No Content
